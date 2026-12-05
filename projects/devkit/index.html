@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DevKit · AI 开发快捷工具箱</title>
+<meta name="description" content="DevKit（AI 开发快捷工具箱）的静态版本分发入口：每个版本都是单个自包含 HTML 文件，下载即用。">
+<!--
+    ============================================================
+    项目名称：AI 开发快捷工具箱（DevKit）· 项目落地页
+    文件性质：GitHub Pages 页面（/projects/devkit/）。不属于 DevKit 应用的
+              版本架构，不占用版本号；各版本 HTML 的版本代号见 code/ 下的
+              文件本身。
+    职责：列出可浏览的分支，并给出下载入口。
+
+    位置说明：本页原先在仓库根，2026-10-03 引入项目层后随 code/ 一起迁到
+              projects/devkit/。仓库根现在是“项目选择台”，列出本仓库托管
+              的全部项目；本页只负责 DevKit 一个项目。
+              因此从各主干目录页看，面包屑的 ../../ 仍正好落在本页，无需调整。
+
+    部署要求（重要）：GitHub Pages 的发布目录必须为 “/ (root)”。
+    原因：发布目录若设为 “/docs”，GitHub 只会发布 docs/ 目录内的文件，
+          本文件与 code/ 都不会上线，站点会 404。
+
+    骨架创建日期：2026-10-03（2026-10-17 新增「九款皮肤 · 直接打开」区块）
+    版权：Copyright (C) 2026-至今  北冥的鱼, DeepSeek
+    许可证：GPLv3
+    ============================================================
+    维护提示：新增分支时，复制一个 <a class="card"> 块并改 href / 文案即可。
+              顶部的「九款皮肤 · 直接打开」区块把进入应用压缩为两次点击
+              （站点首页 → 本页 → 皮肤文件），每次主干升级时需同步更新该区块
+              里的路径与版本号。
+              下载直达条指向该主干在 Releases 里的**标签页**（releases/tag/<主干>），
+              而不是仓库的 Release 总列表——总列表混着 writer 与多语言 EXE，
+              访客要自己辨认。同一主干下九款皮肤版本号相同，「最新版本」指哪
+              一个文件都是武断的，所以指到标签页（九个附件一屏列全）最合适。
+              注意：主干升级时需同步改这里的 tag（与上方皮肤网格同一处维护）。
+    约定：href 中的 Φ 一律用百分号编码 %CE%A6，避免个别浏览器/服务器对
+          非 ASCII 路径处理不一致；页面显示文字仍写 Φ。
+    ============================================================
+-->
+<style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+        --tone: 187, 243, 81;      /* 电光柠檬绿 */
+        --tone2: 0, 188, 255;      /* 电光青 */
+        --tint: 10, 12, 17;        /* 面板底色 */
+        --text: #e9f2ec;
+        --text2: #8b9aa6;
+        --primary: #bbf351;
+        --primary-fg: #08090d;
+        --edge: 0.24;
+        --radius: 10px;
+    }
+
+    html { -webkit-text-size-adjust: 100%; }
+
+    body {
+        min-height: 100vh;
+        font-family: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+        color: var(--text);
+        background:
+            radial-gradient(1100px 700px at 10% -14%, rgba(187,243,81,0.10), transparent 58%),
+            radial-gradient(900px 620px at 96% 2%, rgba(0,188,255,0.09), transparent 60%),
+            radial-gradient(760px 520px at 50% 116%, rgba(187,243,81,0.06), transparent 58%),
+            #08090d;
+        background-attachment: fixed;
+        line-height: 1.6;
+        padding: 56px 24px 72px;
+        display: flex;
+        justify-content: center;
+    }
+
+    .wrap { width: 100%; max-width: 880px; }
+
+    /* ---------- 页头 ---------- */
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+    .brand-mark {
+        width: 34px; height: 34px; flex-shrink: 0;
+        display: grid; place-items: center;
+        border: 1px solid rgba(var(--tone), 0.5);
+        border-radius: 8px;
+        color: var(--primary);
+        font-size: 18px; font-weight: 700;
+        box-shadow: 0 0 20px -6px rgba(var(--tone), 1), inset 0 0 18px -10px rgba(var(--tone), 1);
+        text-shadow: 0 0 14px rgba(var(--tone), 0.75);
+    }
+    h1 {
+        font-size: 1.5rem; font-weight: 600; letter-spacing: 0.01em;
+        text-shadow: 0 0 18px rgba(var(--tone), 0.45);
+    }
+    .tagline { color: var(--text2); font-size: 0.9rem; margin-bottom: 32px; }
+
+    /* ---------- 说明段 ---------- */
+    .lede {
+        background: rgba(var(--tint), 0.90);
+        border: 1px solid rgba(var(--tone), var(--edge));
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        box-shadow: 0 0 0 1px rgba(var(--tone), var(--edge)), 0 0 26px -16px rgba(var(--tone), 1);
+        font-size: 0.9rem;
+        color: var(--text2);
+        margin-bottom: 36px;
+    }
+    .lede strong { color: var(--text); font-weight: 600; }
+
+    /* ---------- 区块标题 ---------- */
+    h2 {
+        font-size: 0.78rem; font-weight: 600;
+        text-transform: uppercase; letter-spacing: 0.12em;
+        color: var(--text2);
+        font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        margin-bottom: 12px;
+        display: flex; align-items: center; gap: 10px;
+    }
+    h2::after {
+        content: ''; flex: 1; height: 1px;
+        background: linear-gradient(90deg, rgba(var(--tone), 0.4), transparent);
+    }
+    section { margin-bottom: 36px; }
+
+    .note { font-size: 0.85rem; color: var(--text2); }
+    .note code {
+        font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        font-size: 0.95em; color: var(--text);
+        background: rgba(var(--tone), 0.10);
+        border: 1px solid rgba(var(--tone), 0.22);
+        border-radius: 4px; padding: 1px 6px;
+    }
+
+    /* ---------- 分支卡片 ---------- */
+    .card {
+        display: block; text-decoration: none; color: inherit;
+        background: rgba(var(--tint), 0.90);
+        border: 1px solid rgba(var(--tone), var(--edge));
+        border-radius: var(--radius);
+        padding: 18px 20px;
+        box-shadow: 0 0 0 1px rgba(var(--tone), var(--edge)), 0 0 26px -16px rgba(var(--tone), 1);
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .card + .card { margin-top: 12px; }
+    .card:hover {
+        border-color: rgba(var(--tone), 0.55);
+        box-shadow: 0 0 0 1px rgba(var(--tone), 0.55), 0 0 34px -12px rgba(var(--tone), 1);
+        transform: translateY(-2px);
+    }
+    .card:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+
+    .card-top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .card-name {
+        font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        font-size: 1rem; font-weight: 600; color: var(--primary);
+        text-shadow: 0 0 14px rgba(var(--tone), 0.55);
+        word-break: break-all;
+    }
+    .card-go { font-size: 0.8rem; color: var(--text2); white-space: nowrap; }
+    .card:hover .card-go { color: var(--primary); }
+    /* 注意：这些是 span，必须显式转块级，否则垂直 margin 不生效 */
+    .card-desc { display: block; font-size: 0.85rem; color: var(--text2); margin-top: 6px; }
+
+    /* ---------- 皮肤直达网格 ---------- */
+    .skin-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        gap: 10px;
+        margin-bottom: 36px;
+    }
+    .skin {
+        display: flex; flex-direction: column; gap: 2px;
+        text-decoration: none; color: inherit;
+        background: rgba(var(--tint), 0.90);
+        border: 1px solid rgba(var(--tone), var(--edge));
+        border-radius: var(--radius);
+        padding: 12px 14px;
+        box-shadow: 0 0 0 1px rgba(var(--tone), var(--edge)), 0 0 26px -16px rgba(var(--tone), 1);
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .skin:hover {
+        border-color: rgba(var(--tone), 0.55);
+        box-shadow: 0 0 0 1px rgba(var(--tone), 0.55), 0 0 34px -12px rgba(var(--tone), 1);
+        transform: translateY(-2px);
+    }
+    .skin:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .skin-name {
+        font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        font-size: 0.86rem; font-weight: 600; color: var(--primary);
+        word-break: break-all;
+    }
+    .skin-desc { font-size: 0.78rem; color: var(--text2); }
+
+    /* ---------- 版本直达条 ---------- */
+    .quick {
+        display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+        background: rgba(var(--tint), 0.90);
+        border: 1px solid rgba(var(--tone2), 0.28);
+        border-radius: var(--radius);
+        padding: 16px 20px;
+        box-shadow: 0 0 0 1px rgba(var(--tone2), 0.20), 0 0 30px -16px rgba(var(--tone2), 1);
+        text-decoration: none; color: inherit;
+        transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+    }
+    .quick:hover {
+        border-color: rgba(var(--tone2), 0.55);
+        box-shadow: 0 0 0 1px rgba(var(--tone2), 0.45), 0 0 36px -12px rgba(var(--tone2), 1);
+        transform: translateY(-2px);
+    }
+    .quick:focus-visible { outline: 2px solid rgb(var(--tone2)); outline-offset: 3px; }
+    .quick-text { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .quick-name {
+        font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        font-weight: 600; color: #7fd8ff; word-break: break-all;
+    }
+    .quick-meta { font-size: 0.8rem; color: var(--text2); }
+    .quick-cta {
+        font-size: 0.85rem; font-weight: 600; color: var(--primary-fg);
+        background: var(--primary); border-radius: 6px; padding: 7px 16px; white-space: nowrap;
+        box-shadow: 0 0 20px -6px rgba(var(--tone), 1);
+    }
+
+    /* ---------- 页脚 ---------- */
+    footer {
+        margin-top: 48px; padding-top: 20px;
+        border-top: 1px solid rgba(var(--tone), 0.16);
+        font-size: 0.78rem; color: var(--text2);
+        display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    footer a { color: var(--text2); text-decoration: none; border-bottom: 1px solid rgba(var(--tone), 0.35); }
+    footer a:hover { color: var(--primary); border-bottom-color: var(--primary); }
+    footer a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+
+    /* ---------- 版本历史时间线 ---------- */
+    .timeline { list-style: none; position: relative; padding-left: 22px; }
+    .timeline::before {
+        content: ''; position: absolute; left: 5px; top: 8px; bottom: 8px;
+        width: 1px; background: rgba(var(--tone), 0.28);
+    }
+    .tl-item { position: relative; }
+    .tl-item + .tl-item { margin-top: 10px; }
+    .tl-item::before {
+        content: ''; position: absolute; left: -21px; top: 15px;
+        width: 9px; height: 9px; border-radius: 50%;
+        background: var(--primary);
+        box-shadow: 0 0 12px rgba(var(--tone), 0.85);
+    }
+    .tl-item.is-archive::before {
+        background: transparent; border: 1px dashed rgba(var(--tone), 0.7); box-shadow: none;
+    }
+    .tl-card {
+        display: block; text-decoration: none; color: inherit;
+        background: rgba(var(--tint), 0.90);
+        border: 1px solid rgba(var(--tone), var(--edge));
+        border-radius: var(--radius);
+        padding: 12px 16px;
+        transition: border-color 0.2s, transform 0.2s;
+    }
+    .tl-card:hover { border-color: rgba(var(--tone), 0.55); transform: translateY(-1px); }
+    .tl-card:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+    .tl-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .tl-ver {
+        font-family: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+        font-size: 0.92rem; font-weight: 600; color: var(--primary);
+    }
+    .tl-tag {
+        font-size: 0.68rem; color: var(--text2); border: 1px dashed rgba(var(--tone), 0.5);
+        border-radius: 999px; padding: 1px 7px; margin-left: 8px; vertical-align: middle;
+    }
+    .tl-date { font-size: 0.78rem; color: var(--text2); white-space: nowrap; }
+    .tl-desc { display: block; font-size: 0.85rem; color: var(--text2); margin-top: 6px; }
+    .tl-go { font-size: 0.78rem; color: var(--text2); }
+
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { transition-duration: 0.01ms !important; }
+    }
+    @media (max-width: 560px) {
+        body { padding: 36px 16px 48px; }
+        h1 { font-size: 1.25rem; }
+        .quick-cta { width: 100%; text-align: center; }
+    }
+
+    /* ---------- 面包屑导航（与其它项目页保持一致） ---------- */
+    nav.crumbs {
+        font-family: var(--mono, ui-monospace, Consolas, monospace);
+        font-size: 0.78rem;
+        color: var(--text2);
+        margin-bottom: 20px;
+        letter-spacing: 0.02em;
+    }
+    nav.crumbs a { color: var(--text2); text-decoration: none; }
+    nav.crumbs a:hover { color: var(--primary); }
+    nav.crumbs .sep { opacity: 0.45; margin: 0 6px; }
+    nav.crumbs .here { color: var(--primary); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+    <nav class="crumbs" aria-label="面包屑导航">
+        <a href="../">projects</a><span class="sep">/</span><span class="here">DevKit</span>
+    </nav>
+
+    <div class="brand">
+        <div class="brand-mark" aria-hidden="true">D</div>
+        <h1>DevKit</h1>
+    </div>
+    <p class="tagline">AI 开发快捷工具箱 · 单文件网页版</p>
+
+    <p class="lede">
+        这里存放 DevKit 各版本的静态分发文件。<strong>每个版本都是单个自包含的 HTML 文件</strong>——
+        下载后在浏览器里直接打开即可使用，无需安装、无需后端、不依赖任何外部服务。
+        不想下载的话，直接在下方挑一款皮肤点开就能用。
+    </p>
+
+    <section aria-labelledby="sec-latest">
+        <h2 id="sec-latest">最新版本 · 直接打开</h2>
+        <a class="quick" href="code/A1_VI_%CE%A61/deepseek_A1_VI_%CE%A61_CN.html">
+            <span class="quick-text">
+                <span class="quick-name">A1_VI_Φ1_CN（当前主干 · 重构前基线）</span>
+                <span class="quick-meta">主线回到重构前基线：功能与 Φ9_Fix_Fix 一致，单套默认皮肤；Φ10/Φ11 重构线已冻结</span>
+            </span>
+            <span class="quick-cta">打开 →</span>
+        </a>
+        <a class="quick" href="code/A1_VI_%CE%A61/">
+            <span class="quick-text">
+                <span class="quick-name">在线阅读 · A1_VI_Φ1 版本目录</span>
+                <span class="quick-meta">查看该分支的版本列表与说明</span>
+            </span>
+            <span class="quick-cta">前往 →</span>
+        </a>
+    </section>
+
+    <section aria-labelledby="sec-skins">
+        <h2 id="sec-skins">九款皮肤 · 直接打开（历史主干 A1_V_Φ9_Fix_Fix）</h2>
+        <div class="skin-grid">
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Fix_Fix_CN.html">
+                <span class="skin-name">基准皮肤</span>
+                <span class="skin-desc">A1_V_Φ9_Fix_Fix_CN · 原 theme 数字主题体系</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Glass_Fix_Fix_CN.html">
+                <span class="skin-name">毛玻璃</span>
+                <span class="skin-desc">A1_V_Φ9_Glass_Fix_Fix_CN · 半透明 + 背景模糊</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Neon_Fix_Fix_CN.html">
+                <span class="skin-name">电光霓虹</span>
+                <span class="skin-desc">A1_V_Φ9_Neon_Fix_Fix_CN · 彩色描边 + 多层外发光</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Mono_Fix_Fix_CN.html">
+                <span class="skin-name">全等宽</span>
+                <span class="skin-desc">A1_V_Φ9_Mono_Fix_Fix_CN · 1px 硬描边 + 双轴六配色</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Clean_Fix_Fix_CN.html">
+                <span class="skin-name">简约</span>
+                <span class="skin-desc">A1_V_Φ9_Clean_Fix_Fix_CN · 8pt 基线网格</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Material_Fix_Fix_CN.html">
+                <span class="skin-name">材料设计</span>
+                <span class="skin-desc">A1_V_Φ9_Material_Fix_Fix_CN · MD3 五级层次</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Minimal_Fix_Fix_CN.html">
+                <span class="skin-name">极简</span>
+                <span class="skin-desc">A1_V_Φ9_Minimal_Fix_Fix_CN · 近乎单色 + 留白分区</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Premium_Fix_Fix_CN.html">
+                <span class="skin-name">高级质感</span>
+                <span class="skin-desc">A1_V_Φ9_Premium_Fix_Fix_CN · 精准间距与柔和阴影</span>
+            </a>
+            <a class="skin" href="code/A1_V_%CE%A69_Fix_Fix/deepseek_A1_V_%CE%A69_Shadcn_Fix_Fix_CN.html">
+                <span class="skin-name">Shadcn</span>
+                <span class="skin-desc">A1_V_Φ9_Shadcn_Fix_Fix_CN · 黑白灰单色系 + hsl 令牌</span>
+            </a>
+        </div>
+    </section>
+
+    <section aria-labelledby="sec-quick">
+        <h2 id="sec-quick">下载</h2>
+        <a class="quick" href="https://github.com/bmdy1145/devkit/releases/tag/A1_V_%CE%A611_Refactor">
+            <span class="quick-text">
+                <span class="quick-name">Releases · A1_V_Φ11_Refactor（重构线末代 · 已冻结）</span>
+                <span class="quick-meta">重构线最后一版，已冻结不再维护；需要双主题 Premium 视觉时可选</span>
+            </span>
+            <span class="quick-cta">前往下载 →</span>
+        </a>
+        <a class="quick" href="https://github.com/bmdy1145/devkit/releases/tag/A1_VI_%CE%A61">
+            <span class="quick-text">
+                <span class="quick-name">Releases · A1_VI_Φ1（当前主干，默认单套）</span>
+                <span class="quick-meta">当前主线的下载页；标签在首次推送后由自动发布创建</span>
+            </span>
+            <span class="quick-cta">前往下载 →</span>
+        </a>
+        <a class="quick" href="https://github.com/bmdy1145/devkit/releases/tag/A1_V_%CE%A69_Fix_Fix">
+            <span class="quick-text">
+                <span class="quick-name">Releases · A1_V_Φ9_Fix_Fix（历史主干，九款皮肤）</span>
+                <span class="quick-meta">需要多套皮肤时的历史下载页，九个皮肤文件一次列全</span>
+            </span>
+            <span class="quick-cta">前往下载 →</span>
+        </a>
+        <a class="quick" href="code/A1_V_%CE%A69_Fix_Fix/">
+            <span class="quick-text">
+                <span class="quick-name">在线阅读 · A1_V_Φ9_Fix_Fix（历史主干，九款皮肤）</span>
+                <span class="quick-meta">不想下载就直接在浏览器里打开用</span>
+            </span>
+            <span class="quick-cta">进入目录 →</span>
+        </a>
+    </section>
+
+    <section aria-labelledby="sec-test">
+        <h2 id="sec-test">测试版本 · 内置自检</h2>
+        <a class="quick" href="test/A1_VI_%CE%A61_Test1/">
+            <span class="quick-text">
+                <span class="quick-name">测试版 · A1_VI_Φ1_Test1（基于当前主线的副本）</span>
+                <span class="quick-meta">与正式版功能一致，额外带 17 项内置自检；页面右上角「自检」按钮可随时运行。仅供内部验证，请勿用于正式数据。</span>
+            </span>
+            <span class="quick-cta">进入测试版 →</span>
+        </a>
+    </section>
+
+    <section aria-labelledby="sec-branch">
+        <h2 id="sec-branch">按分支浏览</h2>
+        <a class="card" href="code/A1_VI_%CE%A61/">
+            <span class="card-top">
+                <span class="card-name">A1_VI_Φ1</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">最新主干。主线回归重构前基线：从 A1_V_Φ9_Fix_Fix 重新出发，罗马数字递增到 VI、后续层号重置；功能与提示词输出与 Φ9_Fix_Fix 一致，只出一套默认皮肤。</span>
+        </a>
+        <a class="card" href="code/A1_V_%CE%A611/">
+            <span class="card-top">
+                <span class="card-name">A1_V_Φ11_Refactor</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">已冻结的重构线末代。修复 Φ10 的两处交互回归后封存，不再维护，保留供对照与回退。</span>
+        </a>
+        <a class="card" href="code/A1_V_%CE%A610/">
+            <span class="card-top">
+                <span class="card-name">A1_V_Φ10_Refactor（已归档）</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">重构线起点 · 已归档。界面与代码结构全面重构：令牌制 CSS + Premium 单套视觉、弹窗统一入口与焦点管理、Domain 纯逻辑层。原始版本因两处交互回归移入 A1_V_Φ10_fix-archive。</span>
+        </a>
+        <a class="card" href="code/A1_V_%CE%A69/">
+            <span class="card-top">
+                <span class="card-name">A1_V_Φ9_Fix</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">前两代主干。在 Φ9 上追加第四层英文标识 Fix（Φ 数字不递增），集中修复 43 项缺陷：A 功能 12 项、B 视觉 8 项、C 无障碍 5 项、D 健壮性 18 项，九款皮肤同批产出。未修复的 Φ9 原始版本移入 A1_V_Φ9_fix-archive。</span>
+        </a>
+        <a class="card" href="code/A1_V_%CE%A68/">
+            <span class="card-top">
+                <span class="card-name">A1_V_Φ8</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">上一代主干，保留为历史代。核心改动为全站响应式、多比例与触屏适配；九款皮肤（基准 / 毛玻璃 / 霓虹 / 等宽 / 简约 / 材料设计 / 极简 / 高级质感 / Shadcn）同批发布，均带第四层英文标识 Fix_Fix（跨风格同步缺陷修补）。</span>
+        </a>
+        <a class="card" href="code/A1_V_%CE%A67/">
+            <span class="card-top">
+                <span class="card-name">A1_V_Φ7</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">更早的历史主干。四套皮肤：基准 / 毛玻璃 / 霓虹 / 等宽。</span>
+        </a>
+        <a class="card" href="code/A1_V_%CE%A65/">
+            <span class="card-top">
+                <span class="card-name">A1_V_Φ5</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">早期主干，保留作历史参照。修复 Φ4 遗留的 9 项缺陷并追加 4 项设计复核修正；另含一层缺陷修复（图标字体本地内嵌）。本代尚无皮肤变体。</span>
+        </a>
+        <a class="card" href="code/A1_V_%CE%A64/">
+            <span class="card-top">
+                <span class="card-name">A1_V_Φ4</span>
+                <span class="card-go">查看该分支全部版本 →</span>
+            </span>
+            <span class="card-desc">早期主干，保留作历史参照。版本号回归 Φ 层主干后的一代，全面修复 15 项缺陷。本代尚无皮肤变体。</span>
+        </a>
+    </section>
+
+    <section aria-labelledby="sec-history">
+        <h2 id="sec-history">版本历史</h2>
+        <ol class="timeline">
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_VI_%CE%A61/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_VI_Φ1</span>
+                        <span class="tl-date">2026-11-21</span>
+                    </span>
+                    <span class="tl-desc">最新主干。主线回归重构前基线：罗马数字递增到 VI、层号重置；功能与 Φ9_Fix_Fix 一致，单套默认皮肤。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A611/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ11_Refactor</span>
+                        <span class="tl-date">2026-11-21</span>
+                    </span>
+                    <span class="tl-desc">重构线末代（已冻结）。修复 Φ10 的两处交互回归：版本说明「折叠全部」不再隐藏条目自身，主题与快捷键下拉菜单恢复展开。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A610/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ10_Refactor</span>
+                        <span class="tl-date">2026-11-15</span>
+                    </span>
+                    <span class="tl-desc">界面与代码结构全面重构（令牌制 CSS、Domain 纯逻辑层、单一状态树）。原始版本因两处交互回归移入 A1_V_Φ10_fix-archive。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A69_Fix_Fix/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ9_Fix_Fix</span>
+                        <span class="tl-date">2026-10-18</span>
+                    </span>
+                    <span class="tl-desc">在 Fix 层之上再修一批：版本号解析的 ReDoS 改为按段线性解析；九款皮肤同批产出。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A69/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ9_Fix</span>
+                        <span class="tl-date">2026-10-18</span>
+                    </span>
+                    <span class="tl-desc">在 Φ9 上追加第四层英文标识 Fix，集中修复 43 项缺陷（A 功能 12 / B 视觉 8 / C 无障碍 5 / D 健壮性 18）。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item is-archive">
+                <a class="tl-card" href="code/A1_V_%CE%A69_fix-archive/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ9_fix-archive<span class="tl-tag">归档</span></span>
+                        <span class="tl-date">2026-10-17</span>
+                    </span>
+                    <span class="tl-desc">A1_V_Φ9 的九个未修复版本，冻结保存供对照与回退。</span>
+                    <span class="tl-go">进入归档 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A68/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ8</span>
+                        <span class="tl-date">2026-10-05</span>
+                    </span>
+                    <span class="tl-desc">上一代主干，保留为历史代。全站响应式、多比例与触屏适配；九款皮肤均带 Fix_Fix 标识。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item is-archive">
+                <a class="tl-card" href="code/A1_V_%CE%A68_fix-archive/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ8_fix-archive<span class="tl-tag">归档</span></span>
+                        <span class="tl-date">2026-10-03</span>
+                    </span>
+                    <span class="tl-desc">A1_V_Φ8 的未修复版本，冻结保存供对照与回退。</span>
+                    <span class="tl-go">进入归档 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A67/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ7</span>
+                        <span class="tl-date">2026-10-03</span>
+                    </span>
+                    <span class="tl-desc">更早的历史主干。四套皮肤：基准 / 毛玻璃 / 霓虹 / 等宽。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A65/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ5</span>
+                        <span class="tl-date">2026-09-25</span>
+                    </span>
+                    <span class="tl-desc">早期主干，保留作历史参照。修复 Φ4 遗留的 9 项缺陷并追加 4 项设计复核修正。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+            <li class="tl-item">
+                <a class="tl-card" href="code/A1_V_%CE%A64/">
+                    <span class="tl-top">
+                        <span class="tl-ver">A1_V_Φ4</span>
+                        <span class="tl-date">2026-09-25</span>
+                    </span>
+                    <span class="tl-desc">早期主干，保留作历史参照。版本号回归 Φ 层主干后的一代，全面修复 15 项缺陷。</span>
+                    <span class="tl-go">查看该主干 →</span>
+                </a>
+            </li>
+        </ol>
+    </section>
+
+    <section aria-labelledby="sec-about">
+        <h2 id="sec-about">关于版本号</h2>
+        <p class="note">
+            版本号采用四层基础 + 循环扩展：<code>分支代号 / 罗马数字 / Φ+数字 / 英文标识</code>。
+            皮肤名（Glass / Neon / Mono）为变体标识，不占层级；末位 <code>_CN</code> 为中文版语言后缀，
+            与多语言版共享同一主干版本号。
+        </p>
+    </section>
+
+    <footer>
+        <span>Copyright (C) 2026-至今 北冥的鱼, DeepSeek · GPLv3</span>
+        <span>
+            <a href="code/">浏览全部代码文件</a> &nbsp;·&nbsp;
+            <a href="../">← 所有项目</a> &nbsp;·&nbsp;
+            <a href="https://github.com/bmdy1145">我的其他仓库 →</a>
+        </span>
+    </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>code · Persona</title>
+<meta name="description" content="Persona 人设编辑器的代码与版本分支索引。">
+<!--
+    ============================================================
+    项目名称：Persona（人设编辑器）· 代码目录索引
+    文件性质：GitHub Pages 目录索引（/projects/persona/code/）。不属于 Persona
+              应用的版本架构，不占用版本号。
+    职责：列出可浏览的版本分支。
+    骨架创建日期：2026-10-31
+    版权：Copyright (C) 2026-至今  北冥的鱼, DeepSeek
+    许可证：GPLv3
+    ============================================================
+    维护提示：新增主干时复制一个 <a class="card"> 块并改 href / 文案。
+    约定：href 中的 Φ 一律用百分号编码 %CE%A6，页面显示文字仍写 Φ。
+    ============================================================
+-->
+<style>
+    *, *::before, *::after { box-sizing: border-box; }
+    :root {
+        color-scheme: dark;
+        --bg: #0f1115;
+        --surface: rgba(15, 17, 21, 0.92);
+        --text: #eceff4;
+        --muted: #98a2b3;
+        --accent: #7fd1c1;
+        --edge: rgba(127, 209, 193, 0.28);
+        --mono: ui-monospace, 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+    }
+    body {
+        min-height: 100vh; margin: 0; padding: 48px 20px;
+        color: var(--text);
+        background: radial-gradient(900px 600px at 10% 0%, rgba(127,209,193,.09), transparent 60%), var(--bg);
+        font: 16px/1.65 'Segoe UI', system-ui, -apple-system, 'Microsoft YaHei', sans-serif;
+    }
+    main { width: min(100%, 820px); margin: auto; }
+    nav { color: var(--muted); font-size: .85rem; margin-bottom: 28px; font-family: var(--mono); }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a:hover, nav a:focus-visible { color: var(--accent); }
+    h1 { margin: 0; color: var(--accent); font-size: clamp(1.7rem, 5vw, 2.6rem); font-family: var(--mono); }
+    .sub { color: var(--muted); margin: 6px 0 24px; }
+    .card {
+        display: block; padding: 20px 22px; border: 1px solid var(--edge); border-radius: 12px;
+        background: var(--surface); color: inherit; text-decoration: none;
+        box-shadow: 0 0 26px -16px rgba(127,209,193,.8);
+        transition: border-color .2s, transform .2s;
+    }
+    .card:hover, .card:focus-visible { border-color: var(--accent); outline: none; transform: translateY(-2px); }
+    .card strong { color: var(--accent); font-family: var(--mono); }
+    .card p { color: var(--muted); margin: 6px 0 0; }
+    footer {
+        margin-top: 40px; padding-top: 16px; border-top: 1px solid rgba(127,209,193,.16);
+        color: var(--muted); font-size: .78rem; text-align: center;
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition-duration: .01ms !important; } }
+    .card + .card { margin-top: 10px; }
+    @media (max-width: 560px) { body { padding: 32px 16px; } .card { padding: 17px; } }
+</style>
+</head>
+<body>
+<main>
+    <nav aria-label="面包屑导航"><a href="../">Persona</a> <span aria-hidden="true">/</span> <span>code</span></nav>
+    <h1>代码与版本分支</h1>
+    <p class="sub">选择要浏览的版本分支。</p>
+
+    <a class="card" href="A1_II_%CE%A615/">
+        <strong>A1_II_Φ15</strong>
+        <p>当前版本：网页内 AI 多轮回复。结果区新增回复框与可折叠的对话记录，此前各轮问答作为 messages 历史一并发送，可接着追问、补答；每次重新发送即开启新会话。「开始对话 / 开始小说 / 总结记忆进人设 / 完善人设访谈 / 完善世界观访谈」全部走同一条多轮路径。同版修订：小说类确认项可略过无关项，【输出要求】顺序调整。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A614/">
+        <strong>A1_II_Φ14</strong>
+        <p>以角色形象开始对话 / 开始小说。底部主按钮改为「开始此人物形象」，向上展开三项（开始对话 / 开始小说 / 总结记忆进人设）；前两项先选场景（对话三个、小说三个）并可选填补充要求，再生成起始提示词，可预览、复制或直接发送给 AI。世界观模式对称改造为「开始此世界」。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A613/">
+        <strong>A1_II_Φ13</strong>
+        <p>姓名来源指定与分享为图片。世界列表右键指定某一世界作为人设姓名来源，卡片名随之联动；右下角分享图可选内容、横竖比例与自定义比例、档位分辨率（至 8K）与深浅背景，支持严格单张与自动多张，可复制到剪贴板或下载 PNG。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A612/">
+        <strong>A1_II_Φ12</strong>
+        <p>记忆与快照数据丢失修复。共享模式删一个平行世界不再连带清空整卡记忆；删卡片补清各世界的孤儿记录；恢复快照校验归属世界。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A611/">
+        <strong>A1_II_Φ11</strong>
+        <p>导出弹窗缺陷修补：复制记忆时提示实际字数并说明提示词截断规则；弹窗打开时重置完整提示词联动状态。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A610_Fix/">
+        <strong>A1_II_Φ10_Fix</strong>
+        <p>导出弹窗缺陷修复：尊重「不附带世界观」的选择；记忆变更后刷新按钮态；复制按钮防重入。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A610/">
+        <strong>A1_II_Φ10</strong>
+        <p>导出弹窗改造：新增「复制到剪贴板」区（人物卡片 / 世界观卡片 / 记忆 / 全部）；附带世界观默认不选；按钮按数据有无自动置灰；完整提示词与上方勾选联动。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A69/">
+        <strong>A1_II_Φ9</strong>
+        <p>缺陷修复版：JSON 备份导入入口；存储错误分类提示；世界观落盘补齐；跨标签冲突拦截；导入保留 API Key。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A68/">
+        <strong>A1_II_Φ8</strong>
+        <p>人设 / 世界观滑块二选一，编辑区与提示词条跟随；其他设定栏；完善世界观；AI 按钮强化。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A67/">
+        <strong>A1_II_Φ7</strong>
+        <p>世界观面板移到左侧栏，与人设列表上下分并可拖拽调比例。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A66/">
+        <strong>A1_II_Φ6</strong>
+        <p>AI 栏可折叠，导出移至顶栏，关于页加链接。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A65/">
+        <strong>A1_II_Φ5</strong>
+        <p>导出勾选后一键整套，含完整提示词；世界标签与角色姓名分离。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A64/">
+        <strong>A1_II_Φ4</strong>
+        <p>平行世界 + 世界观库，记忆可共享或各世界独立，导出支持拆多文件或整包。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A63/">
+        <strong>A1_II_Φ3</strong>
+        <p>多比例屏幕适配，四档宽度断点 + 手机页签切换、超宽屏限宽居中、矮屏压缩。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A62/">
+        <strong>A1_II_Φ2</strong>
+        <p>「完善人设」访谈模式，AI 主动提问补齐信息，可先追问再「出结果」。</p>
+    </a>
+
+    <a class="card" href="A1_II_%CE%A61/">
+        <strong>A1_II_Φ1</strong>
+        <p>首版：多人设库、每份人设独立记忆、四段式提示词、双协议流式 AI、快照历史。</p>
+    </a>
+
+    <footer>
+        Persona  Copyright (C) 2026-至今 北冥的鱼, DeepSeek · GPLv3<br>
+        本程序是自由软件，基于 GPLv3 发布，无任何担保。
+    </footer>
+</main>
+</body>
+</html>

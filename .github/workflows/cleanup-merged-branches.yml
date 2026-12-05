@@ -1,0 +1,57 @@
+# 清理已合并 PR 遗留的分支
+#
+# 三种触发，跑的都是同一套全量扫描，行为完全一致：
+#   · PR 一合并（pull_request_target 的 closed 事件）—— 合并后立刻清一次
+#   · 每天定时 —— 兜底
+#   · 手动触发 —— 默认试运行，只打印不删
+#
+# 刻意不做「只处理刚合并那一个 PR」的定向模式：扫描本身是幂等的、只有几次
+# API 调用，而全量扫描能顺带清掉历史积压。定向模式省下的那点开销，换来的是
+# 「为什么这条分支还在」的困惑，不划算。
+#
+# 必须用 pull_request_target 而不是 pull_request：来自 fork 的 PR 在
+# pull_request 事件下只能拿到只读令牌，删不了任何分支。
+# 本工作流**不检出 PR 的代码**（pull_request_target 下默认取 base 分支，
+# 且脚本只通过 API 操作，不读工作区），因此不存在执行不可信代码的风险。
+#
+# 能力边界：GITHUB_TOKEN 的权限仅限本仓库，只能删**上游**的分支。fork 上
+# 的分支删不了——那需要另配一个有 fork 写权限的令牌，本工作流刻意不碰。
+# 同仓分支（例如 Dependabot 提 PR 用的分支）建议另外在仓库设置里开启
+# 「自动删除头部分支」，那是 GitHub 原生能力，比工作流更快更省。
+#
+# 安全跳过规则见 .github/scripts/cleanup_branches.py。
+
+name: 清理已合并分支
+
+on:
+  pull_request_target:
+    types: [closed]
+  schedule:
+    # 每天 03:00 UTC（北京时间 11:00）全量扫描一次
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: '只打印将删除的分支，不实际删除'
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pull-requests: read
+
+jobs:
+  cleanup:
+    name: 删除已合并 PR 的分支
+    # 非 PR 事件一律执行；PR 事件只在「确实合并了」时执行
+    if: github.event_name != 'pull_request_target' || github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v7
+      - name: 运行清理
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # 只有手动触发时 inputs 才有值；合并与定时触发下为空 → 实际删除
+          DRY_RUN: ${{ inputs.dry_run == true && '1' || '' }}
+        run: python3 .github/scripts/cleanup_branches.py
